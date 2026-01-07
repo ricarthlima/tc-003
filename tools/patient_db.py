@@ -17,56 +17,49 @@ def load_db():
         return {"error": str(e)}
 
 def normalize_text(text: str) -> str:
-    """
-    Remove acentos, pontuação e converte para minúsculas.
-    Ex: "João da Silva." -> "joao da silva"
-    """
+    """Remove acentos e pontuação para facilitar a busca."""
     if not text: return ""
-    # 1. Lowercase
     text = str(text).lower().strip()
-    # 2. Remove pontuação (ex: o ponto final que a LLM coloca)
     text = text.translate(str.maketrans('', '', string.punctuation))
-    # 3. Remove acentos (Normalização NFD)
     text = ''.join(c for c in unicodedata.normalize('NFD', text) if unicodedata.category(c) != 'Mn')
     return text
 
 @tool
 def fetch_patient_records(query: str) -> str:
     """
-    Busca prontuários com tolerância a acentos e pontuação.
+    Busca no banco de dados.
+    CRÍTICO: Retorna códigos PADRONIZADOS (PATIENT_NOT_FOUND) para o nodes.py não se confundir.
     """
     database = load_db()
     if "error" in database:
-        return "ERROR: Database file could not be loaded."
+        return "CRITICAL_ERROR: Database file could not be loaded."
 
-    # Normaliza a query (ex: "Clara Nunes." vira "clara nunes")
+    # Normalização
     raw_query = str(query)
     clean_query = normalize_text(raw_query)
 
-    # 1. Análise Global
-    if "all_patients" in clean_query or "todos" in clean_query:
+    # --- LÓGICA MACRO (TODOS OS PACIENTES) ---
+    # Aceita a chave exata que vem da triagem OU termos comuns
+    if raw_query == "all_patients_data" or "all_patients" in clean_query:
         return json.dumps(database)
 
-    # 2. Busca por ID (Comparação exata da chave limpa vs ID limpo)
-    # Primeiro tentamos direto na chave (rápido)
+    # --- LÓGICA MICRO (PACIENTE ESPECÍFICO) ---
+    # 1. Busca por ID Exato (Rápida)
     if raw_query in database:
         return str(database[raw_query])
     
-    # 3. Busca Varredura (ID ou Nome)
+    # 2. Busca por Nome (Fuzzy)
     results = []
-    
     for pid, data in database.items():
-        # Normaliza os dados do banco para comparar
-        db_name_clean = normalize_text(data['name'])
-        db_id_clean = normalize_text(pid)
+        db_name = normalize_text(data['name'])
+        db_id = normalize_text(pid)
         
-        # Verifica se a query está no nome OU no ID
-        # Ex: "clara" está em "clara nunes" -> Match
-        if clean_query in db_name_clean or clean_query == db_id_clean:
+        # Verifica se o termo de busca está no nome ou ID
+        if clean_query in db_name or clean_query == db_id:
             results.append(f"ID: {pid} | Dados: {str(data)}")
 
     if results:
-        # Retorna o primeiro match (ou todos se houver homônimos)
         return "\n".join(results)
             
-    return "Patient not found in database."
+    # MENSAGEM DE ERRO PADRÃO (O nodes.py procura por esta string EXATA)
+    return "PATIENT_NOT_FOUND"
