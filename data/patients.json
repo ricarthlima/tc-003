@@ -1,0 +1,142 @@
+{
+    "123": {
+        "name": "João da Silva",
+        "age": 45,
+        "history": "Hypertension, Type 2 Diabetes",
+        "allergies": "Penicillin",
+        "recent_exams": "Fasting Glucose: 140 mg/dL (High), HbA1c: 7.5%"
+    },
+    "456": {
+        "name": "Maria Oliveira",
+        "age": 30,
+        "history": "None",
+        "allergies": "None",
+        "recent_exams": "Complete Blood Count: Normal"
+    },
+    "789": {
+        "name": "Carlos Souza",
+        "age": 60,
+        "history": "Heart Failure, Gout",
+        "allergies": "Dipyrone, Aspirin",
+        "recent_exams": "Total Cholesterol: 280 mg/dL, Uric Acid: 8.5 mg/dL"
+    },
+    "999": {
+        "name": "Ana Pereira",
+        "age": 22,
+        "history": "Asthma",
+        "allergies": "Dust, Mites",
+        "recent_exams": "Spirometry: Mild obstructive pattern"
+    },
+    "101": {
+        "name": "Ricardo Santos",
+        "age": 52,
+        "history": "Chronic Kidney Disease Stage 3",
+        "allergies": "Iodine Contrast",
+        "recent_exams": "Creatinine: 1.8 mg/dL (High), GFR: 45 mL/min"
+    },
+    "102": {
+        "name": "Beatriz Lima",
+        "age": 28,
+        "history": "Hypothyroidism",
+        "allergies": "Sulfa drugs",
+        "recent_exams": "TSH: 6.2 mIU/L (High), Free T4: Normal"
+    },
+    "103": {
+        "name": "Fernando Costa",
+        "age": 70,
+        "history": "Alzheimer's Disease, Atrial Fibrillation",
+        "allergies": "None",
+        "recent_exams": "INR: 1.5 (Below target for Warfarin)"
+    },
+    "104": {
+        "name": "Juliana Meireles",
+        "age": 35,
+        "history": "Polycystic Ovary Syndrome (PCOS)",
+        "allergies": "Latex",
+        "recent_exams": "Testosterone: Slightly elevated"
+    },
+    "105": {
+        "name": "Lucas Rocha",
+        "age": 10,
+        "history": "Lactose Intolerance, Seasonal Rhinitis",
+        "allergies": "Dairy",
+        "recent_exams": "IgE for Cow Milk: Positive"
+    },
+    "106": {
+        "name": "Sonia Abrantes",
+        "age": 65,
+        "history": "Osteoporosis, Gastritis",
+        "allergies": "NSAIDs (Ibuprofen, Diclofenac)",
+        "recent_exams": "Bone Bone Density Scan: T-score -2.8 (Hip)"
+    },
+    "107": {
+        "name": "Marcos Vinícius",
+        "age": 42,
+        "history": "Obesity Grade II, Sleep Apnea",
+        "allergies": "None",
+        "recent_exams": "Polysomnography: AHI 18 (Moderate Apnea)"
+    },
+    "108": {
+        "name": "Patrícia Gomes",
+        "age": 27,
+        "history": "Generalized Anxiety Disorder",
+        "allergies": "None",
+        "recent_exams": "Vitamin D: 18 ng/mL (Deficient)"
+    },
+    "109": {
+        "name": "Henrique Almeida",
+        "age": 55,
+        "history": "Chronic Obstructive Pulmonary Disease (COPD)",
+        "allergies": "None",
+        "recent_exams": "Oxygen Saturation: 91% (At rest)"
+    },
+    "110": {
+        "name": "Clara Nunes",
+        "age": 19,
+        "history": "Celiac Disease",
+        "allergies": "Gluten",
+        "recent_exams": "Anti-tTG Antibody: Elevated"
+    },
+    "111": {
+        "name": "Roberto Farias",
+        "age": 48,
+        "history": "Psoriasis, Psoriatic Arthritis",
+        "allergies": "None",
+        "recent_exams": "C-Reactive Protein (CRP): 12 mg/L (High)"
+    },
+    "112": {
+        "name": "Elaine Castro",
+        "age": 33,
+        "history": "Pregnancy (24 weeks), Gestational Anemia",
+        "allergies": "Iron Supplements (Oral intolerance)",
+        "recent_exams": "Hemoglobin: 10.2 g/dL, Ferritin: 15 ng/mL"
+    },
+    "113": {
+        "name": "Jorge Ben",
+        "age": 75,
+        "history": "Benign Prostatic Hyperplasia (BPH)",
+        "allergies": "None",
+        "recent_exams": "PSA: 4.5 ng/mL (Borderline High)"
+    },
+    "114": {
+        "name": "Daniela Motta",
+        "age": 29,
+        "history": "Migraine with Aura",
+        "allergies": "Metoclopramide",
+        "recent_exams": "Brain MRI: Normal"
+    },
+    "115": {
+        "name": "Antônio Fagundes",
+        "age": 68,
+        "history": "Previous Myocardial Infarction (2019)",
+        "allergies": "Shellfish",
+        "recent_exams": "Echocardiogram: LVEF 45% (Mild reduction)"
+    },
+    "116": {
+        "name": "Gisela Ramos",
+        "age": 41,
+        "history": "Breast Cancer (Remission)",
+        "allergies": "None",
+        "recent_exams": "Mammogram: BI-RADS 2 (Benign)"
+    }
+}

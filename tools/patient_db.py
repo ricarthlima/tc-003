@@ -17,49 +17,47 @@ def load_db():
         return {"error": str(e)}
 
 def normalize_text(text: str) -> str:
-    """Remove acentos e pontuação para facilitar a busca."""
+    """Limpeza agressiva de texto."""
     if not text: return ""
-    text = str(text).lower().strip()
-    text = text.translate(str.maketrans('', '', string.punctuation))
-    text = ''.join(c for c in unicodedata.normalize('NFD', text) if unicodedata.category(c) != 'Mn')
-    return text
+    # Remove prefixos comuns que a LLM pode alucinar
+    clean = str(text).upper().replace("ID ", "").replace("NOME ", "").replace("PACIENTE ", "").strip()
+    
+    # Remove pontuação e acentos
+    clean = clean.translate(str.maketrans('', '', string.punctuation))
+    clean = ''.join(c for c in unicodedata.normalize('NFD', clean) if unicodedata.category(c) != 'Mn')
+    return clean.lower()
 
 @tool
 def fetch_patient_records(query: str) -> str:
     """
-    Busca no banco de dados.
-    CRÍTICO: Retorna códigos PADRONIZADOS (PATIENT_NOT_FOUND) para o nodes.py não se confundir.
+    Busca no banco de dados com tratamento de erro.
     """
     database = load_db()
     if "error" in database:
-        return "CRITICAL_ERROR: Database file could not be loaded."
+        return "CRITICAL_ERROR: Database file error."
 
-    # Normalização
     raw_query = str(query)
     clean_query = normalize_text(raw_query)
 
-    # --- LÓGICA MACRO (TODOS OS PACIENTES) ---
-    # Aceita a chave exata que vem da triagem OU termos comuns
+    # 1. Macro (Todos)
     if raw_query == "all_patients_data" or "all_patients" in clean_query:
         return json.dumps(database)
 
-    # --- LÓGICA MICRO (PACIENTE ESPECÍFICO) ---
-    # 1. Busca por ID Exato (Rápida)
+    # 2. Busca Exata (ID)
     if raw_query in database:
         return str(database[raw_query])
     
-    # 2. Busca por Nome (Fuzzy)
+    # 3. Busca Fuzzy (Nome ou ID limpo)
     results = []
     for pid, data in database.items():
         db_name = normalize_text(data['name'])
         db_id = normalize_text(pid)
         
-        # Verifica se o termo de busca está no nome ou ID
+        # Verifica match parcial no nome ou exato no ID
         if clean_query in db_name or clean_query == db_id:
             results.append(f"ID: {pid} | Dados: {str(data)}")
 
     if results:
         return "\n".join(results)
             
-    # MENSAGEM DE ERRO PADRÃO (O nodes.py procura por esta string EXATA)
     return "PATIENT_NOT_FOUND"

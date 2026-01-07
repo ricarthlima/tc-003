@@ -34,9 +34,9 @@ adapters/
 *.safetensors
 
 # --- Datasets ---
-data/
-datasets/
-db/
+# data/
+# datasets/
+# db/
 
 # --- OS Specific ---
 .DS_Store
